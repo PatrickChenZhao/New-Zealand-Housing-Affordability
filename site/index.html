@@ -8,20 +8,90 @@
 </head>
 <body>
 
-  <header>
+<header class="hero">
+  <div class="hero-content">
     <h1>New Zealand Housing Affordability</h1>
-    <p class="subtitle">
-      An interactive trend analysis comparing house price growth with income growth to assess affordability over time.
+
+    <p class="hero-subtitle">
+      An interactive data analysis examining how house prices have evolved relative to income growth,
+      and what this means for housing affordability in New Zealand.
     </p>
 
-    <div class="source-banner">
-        <strong>Data source:</strong>
-        Official housing statistics published by the Reserve Bank of New Zealand (RBNZ).
-        <a href="https://www.rbnz.govt.nz/statistics" target="_blank">
-          View official source
-        </a>
+    <div class="hero-meta">
+      <span>📊 Data Analysis Project</span>
+      <span>🧮 Python · Pandas · Plotly</span>
+      <span>📅 1990 – 2025</span>
     </div>
-  </header>
+
+    <div class="source-banner">
+      <strong>Data source:</strong>
+      Reserve Bank of New Zealand (RBNZ), Housing (M10).
+      <a href="https://www.rbnz.govt.nz/statistics/series/economic-indicators/housing" target="_blank">
+        Official site
+      </a>
+    </div>
+  </div>
+</header>
+
+  <section class="card">
+    <h2>Methodology & Assumptions</h2>
+
+    <details>
+      <summary>Methodology (click to expand)</summary>
+      <div class="note">
+        <p>
+          This analysis examines housing affordability in New Zealand by comparing the growth
+          of house prices with the growth of income over time.
+        </p>
+
+        <ul>
+          <li>
+            <strong>House prices:</strong>
+            Quarterly House Price Index (HPI) from the Reserve Bank of New Zealand (RBNZ),
+            aggregated to annual values using the last quarter of each year.
+          </li>
+          <li>
+            <strong>Income:</strong>
+            Annual income proxy derived from official earnings statistics, converted to an
+            annualised measure for consistency.
+          </li>
+          <li>
+            <strong>Indexing:</strong>
+            Both series are re-indexed to a common base year (Base = 100) to allow
+            direct comparison of growth rates.
+          </li>
+          <li>
+            <strong>Affordability index:</strong>
+            Calculated as House Price Index ÷ Income Index × 100.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Assumptions & Limitations (click to expand)</summary>
+      <div class="note">
+        <ul>
+          <li>
+            Income data is treated as a trend proxy rather than a precise measure of household
+            purchasing power.
+          </li>
+          <li>
+            The analysis does not explicitly account for interest rates, credit conditions,
+            housing supply constraints, or policy interventions beyond event annotations.
+          </li>
+          <li>
+            Affordability is assessed in relative terms (growth rates), not absolute housing
+            costs or mortgage servicing burdens.
+          </li>
+          <li>
+            Results are limited to the period where both house price and income data overlap.
+          </li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
 
   <section class="card">
     <h2>What this analysis is about</h2>
