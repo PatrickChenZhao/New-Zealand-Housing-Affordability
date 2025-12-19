@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NZ Housing Affordability — Interactive Report</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>New Zealand Housing Affordability</h1>
+    <p class="subtitle">
+      An interactive trend analysis comparing house price growth with income growth to assess affordability over time.
+    </p>
+
+    <div class="source-banner">
+        <strong>Data source:</strong>
+        Official housing statistics published by the Reserve Bank of New Zealand (RBNZ).
+        <a href="https://www.rbnz.govt.nz/statistics" target="_blank">
+          View official source
+        </a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>What this analysis is about</h2>
+    <p>
+      This project asks one core question: <b>Have house prices in New Zealand grown faster than incomes?</b>
+      To answer it, we use official time-series data, align both series on the same yearly timeline, and compare their relative growth
+      using indices (base = 100).
+    </p>
+
+    <details>
+      <summary>Definitions (click to expand)</summary>
+      <ul>
+        <li><b>HPI (House Price Index)</b>: an index tracking changes in house prices over time (not a dollar price).</li>
+        <li><b>Income series</b>: a Stats NZ-derived series (via the CSV you downloaded) used as a proxy for income trend.</li>
+        <li><b>Re-indexing (Base=100)</b>: we set the first year to 100 and show how much each series grows relative to that year.</li>
+        <li><b>Affordability Index</b> = HPI Index ÷ Income Index × 100. Higher means less affordable.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Chart 1 — House Price Index (Trend)</h2>
+    <div class="plot">
+      <iframe src="plots/01_hpi_index.html" loading="lazy"></iframe>
+    </div>
+
+    <details>
+      <summary>Analysis purpose & conclusion</summary>
+      <div class="note">
+        <h3>Analysis purpose</h3>
+        <p>Show how New Zealand house prices changed over time using an official index, presented as an annual series.</p>
+
+        <h3>What to look for</h3>
+        <ul>
+          <li>Long-run direction (up/down)</li>
+          <li>Changes around major events (e.g., GFC 2008)</li>
+        </ul>
+
+        <h3>Conclusion</h3>
+        <p>
+          The house price index shows sustained long-term growth, with a visible slowdown around the Global Financial Crisis (2008),
+          followed by renewed growth in later years.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Chart 2 — Income Trend (Indexed)</h2>
+    <div class="plot">
+      <iframe src="plots/02_income_index.html" loading="lazy"></iframe>
+    </div>
+
+    <details>
+      <summary>Analysis purpose & conclusion</summary>
+      <div class="note">
+        <h3>Analysis purpose</h3>
+        <p>Show how income changed over time using the available Stats NZ-derived series, expressed as an index for trend comparison.</p>
+
+        <h3>Conclusion</h3>
+        <p>
+          Income trends upward over time, but the growth slope is generally smaller than the house price index when compared side-by-side.
+        </p>
+
+        <h3>Note on units</h3>
+        <p>
+          Because the CSV contains a “Value” field with metadata (e.g., measure/unit), we treat it as a trend proxy and compare using indices
+          rather than claiming absolute NZD values.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Chart 3 — House Prices vs Income (Same Chart)</h2>
+    <div class="plot">
+      <iframe src="plots/04_hpi_vs_income.html" loading="lazy"></iframe>
+    </div>
+
+    <details>
+      <summary>Analysis purpose & conclusion</summary>
+      <div class="note">
+        <h3>Analysis purpose</h3>
+        <p>Place both series on the same chart using Base=100 indices to visually compare growth speed.</p>
+
+        <h3>Conclusion</h3>
+        <p>
+          When both are indexed to the same base year, house prices rise faster than income for most of the period,
+          suggesting affordability pressures increased over time.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Chart 4 — Housing Affordability Index (Core Result)</h2>
+    <div class="plot">
+      <iframe src="plots/03_affordability.html" loading="lazy"></iframe>
+    </div>
+
+    <details>
+      <summary>Analysis purpose & conclusion</summary>
+      <div class="note">
+        <h3>Analysis purpose</h3>
+        <p>Quantify affordability changes using a simple index: <b>Affordability = HPI Index / Income Index × 100</b>.</p>
+
+        <h3>How to interpret</h3>
+        <ul>
+          <li><b>100</b>: prices grew at the same pace as income</li>
+          <li><b>&gt; 100</b>: prices grew faster → <b>less affordable</b></li>
+          <li><b>&lt; 100</b>: income grew faster → <b>more affordable</b></li>
+        </ul>
+
+        <h3>Conclusion</h3>
+        <p>
+          The affordability index rising above 100 indicates house prices outpaced income growth, implying that
+          housing became less affordable over time (within the dataset coverage).
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Data & transparency</h2>
+    <p>
+      The merged yearly table used for plotting is exported for transparency:
+      <code>site/plots/final_yearly_table.csv</code>
+    </p>
+
+    <details>
+      <summary>Limitations (click to expand)</summary>
+      <ul>
+        <li>Income series is treated as a trend proxy; we avoid claiming absolute NZD values unless units are fully validated.</li>
+        <li>Results depend on the overlap period between the HPI series and the income series.</li>
+        <li>Affordability is simplified (does not include interest rates, supply constraints, lending rules, etc.).</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    <p>Built by ChenZhao — Interactive data report.</p>
+  </footer>
+
+</body>
+</html>
