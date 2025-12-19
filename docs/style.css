@@ -100,3 +100,44 @@ footer{
 .source-banner a:hover {
   text-decoration: none;
 }
+
+.hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
+  border-bottom: 1px solid #e7e7ea;
+}
+
+.hero-content {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin: 0 0 12px;
+  color: #1f2937;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #4b5563;
+  max-width: 820px;
+  margin-bottom: 18px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+.hero-meta span {
+  background: #f1f1f4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+}
